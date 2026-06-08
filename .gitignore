@@ -31,9 +31,3 @@ build/
 
 ### VS Code ###
 .vscode/
-
-./audio-service-starter/target
-./audio-service-api/target
-./audio-service-service/target
-./audio-service-infrastructure/target
-./audio-service-common/target
