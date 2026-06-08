@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<anti-samy-rules xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="antisamy.xsd">
+
+    <directives>
+        <directive name="omitXmlDeclaration" value="true"/>
+        <directive name="omitDoctypeDeclaration" value="true"/>
+        <directive name="maxInputSize" value="500000"/>
+        <directive name="embedStyleSheets" value="false"/>
+
+        <!-- 使用标准 HTML5 格式（非 XHTML），避免空标签变成自闭合 <div /> -->
+        <directive name="useXHTML" value="false"/>
+
+        <!-- 不格式化输出，保留原始换行符 -->
+        <directive name="formatOutput" value="false"/>
+
+        <!-- 保留空白字符（包括换行符、空格、制表符） -->
+        <directive name="preserveSpace" value="true"/>
+
+        <!-- 保留注释（可选，根据需求开启） -->
+        <directive name="preserveComments" value="false"/>
+    </directives>
+
+    <common-regexps>
+        <regexp name="htmlTitle" value="[a-zA-Z0-9\s\-_',:\[\]!\./\\\(\)&amp;]*"/>
+        <regexp name="onsiteURL" value="^(?!//)(?![\p{L}\p{N}\\\.\#@\$%\+&amp;;\-_~,\?=/!]*(&amp;colon))[\p{L}\p{N}\\\.\#@\$%\+&amp;;\-_~,\?=/!]*"/>
+        <regexp name="offsiteURL" value="(\s)*((ht|f)tp(s?)://|mailto:)[\p{L}\p{N}]+[\p{L}\p{N}\p{Zs}\.\#@\$%\+&amp;;:\-_~,\?=/!\(\)]*(\s)*"/>
+    </common-regexps>
+
+    <common-attributes>
+        <attribute name="class">
+            <regexp-list>
+                <regexp value="[a-zA-Z0-9\s,\-_]+"/>
+            </regexp-list>
+        </attribute>
+
+        <attribute name="style">
+            <regexp-list>
+                <regexp value="[a-zA-Z0-9:\-;,\.\s]+"/>
+            </regexp-list>
+        </attribute>
+
+        <attribute name="id">
+            <regexp-list>
+                <regexp value="[a-zA-Z0-9\-_]+"/>
+            </regexp-list>
+        </attribute>
+
+        <attribute name="title">
+            <regexp-list>
+                <regexp name="htmlTitle"/>
+            </regexp-list>
+        </attribute>
+
+        <attribute name="align">
+            <literal-list>
+                <literal value="left"/>
+                <literal value="right"/>
+                <literal value="center"/>
+                <literal value="justify"/>
+            </literal-list>
+        </attribute>
+    </common-attributes>
+
+    <global-tag-attributes>
+        <attribute name="class"/>
+        <attribute name="style"/>
+        <attribute name="id"/>
+        <attribute name="title"/>
+    </global-tag-attributes>
+
+    <tags-to-encode>
+        <tag>script</tag>
+        <tag>noscript</tag>
+        <tag>iframe</tag>
+        <tag>frame</tag>
+        <tag>frameset</tag>
+        <tag>object</tag>
+        <tag>embed</tag>
+        <tag>applet</tag>
+        <tag>link</tag>
+        <tag>style</tag>
+        <tag>meta</tag>
+        <tag>xml</tag>
+        <tag>blink</tag>
+        <tag>base</tag>
+    </tags-to-encode>
+
+    <tag-rules>
+        <!-- 段落标签 -->
+        <tag name="p" action="validate"/>
+
+        <!-- 文本格式化 -->
+        <tag name="b" action="validate"/>
+        <tag name="strong" action="validate"/>
+        <tag name="i" action="validate"/>
+        <tag name="em" action="validate"/>
+        <tag name="u" action="validate"/>
+        <tag name="strike" action="validate"/>
+        <tag name="s" action="validate"/>
+        <tag name="del" action="validate"/>
+        <tag name="sub" action="validate"/>
+        <tag name="sup" action="validate"/>
+        <tag name="small" action="validate"/>
+        <tag name="big" action="validate"/>
+        <tag name="code" action="validate"/>
+        <tag name="pre" action="validate"/>
+
+        <!-- 标题 -->
+        <tag name="h1" action="validate"/>
+        <tag name="h2" action="validate"/>
+        <tag name="h3" action="validate"/>
+        <tag name="h4" action="validate"/>
+        <tag name="h5" action="validate"/>
+        <tag name="h6" action="validate"/>
+
+        <!-- 列表 -->
+        <tag name="ul" action="validate"/>
+        <tag name="ol" action="validate"/>
+        <tag name="li" action="validate"/>
+        <tag name="dl" action="validate"/>
+        <tag name="dt" action="validate"/>
+        <tag name="dd" action="validate"/>
+
+        <!-- 表格 -->
+        <tag name="table" action="validate"/>
+        <tag name="thead" action="validate"/>
+        <tag name="tbody" action="validate"/>
+        <tag name="tfoot" action="validate"/>
+        <tag name="tr" action="validate"/>
+        <tag name="th" action="validate"/>
+        <tag name="td" action="validate"/>
+        <tag name="caption" action="validate"/>
+        <tag name="colgroup" action="validate"/>
+        <tag name="col" action="validate"/>
+
+        <!-- 链接 -->
+        <tag name="a" action="validate">
+            <attribute name="href">
+                <regexp-list>
+                    <regexp name="onsiteURL"/>
+                    <regexp name="offsiteURL"/>
+                </regexp-list>
+            </attribute>
+            <attribute name="target">
+                <literal-list>
+                    <literal value="_blank"/>
+                    <literal value="_self"/>
+                    <literal value="_top"/>
+                    <literal value="_parent"/>
+                </literal-list>
+            </attribute>
+            <attribute name="rel">
+                <literal-list>
+                    <literal value="nofollow"/>
+                    <literal value="noopener"/>
+                    <literal value="noreferrer"/>
+                </literal-list>
+            </attribute>
+        </tag>
+
+        <!-- 图片 -->
+        <tag name="img" action="validate">
+            <attribute name="src">
+                <regexp-list>
+                    <regexp name="onsiteURL"/>
+                    <regexp name="offsiteURL"/>
+                </regexp-list>
+            </attribute>
+            <attribute name="alt">
+                <regexp-list>
+                    <regexp name="htmlTitle"/>
+                </regexp-list>
+            </attribute>
+            <attribute name="width">
+                <regexp-list>
+                    <regexp value="[0-9]+%?"/>
+                </regexp-list>
+            </attribute>
+            <attribute name="height">
+                <regexp-list>
+                    <regexp value="[0-9]+%?"/>
+                </regexp-list>
+            </attribute>
+        </tag>
+
+        <!-- DIV 和 SPAN -->
+        <!--
+            注意：AntiSamy 会移除完全为空的标签（安全策略）
+            如果需要保留空标签，请在标签中添加占位内容，例如：
+            示例 1: <div class="h5img">&#8203;</div>  (零宽空格 U+200B)
+            示例 2: <div class="h5img">&nbsp;</div>   (非断空格)
+        -->
+        <tag name="div" action="validate">
+            <attribute name="align"/>
+
+            <!-- 特别允许 contenteditable 属性，支持富文本编辑器 -->
+            <attribute name="contenteditable">
+                <literal-list>
+                    <literal value="true"/>
+                    <literal value="false"/>
+                </literal-list>
+            </attribute>
+
+            <!-- 允许 data-* 自定义属性，支持富文本编辑器数据存储 -->
+            <attribute name="data-id">
+                <regexp-list>
+                    <regexp value="[a-zA-Z0-9\-_]+"/>
+                </regexp-list>
+            </attribute>
+
+            <attribute name="data-type">
+                <regexp-list>
+                    <regexp value="[a-zA-Z0-9\-_]+"/>
+                </regexp-list>
+            </attribute>
+
+            <attribute name="data-index">
+                <regexp-list>
+                    <regexp value="\d+"/>
+                </regexp-list>
+            </attribute>
+        </tag>
+
+        <tag name="span" action="validate"/>
+
+        <!-- 换行 -->
+        <tag name="br" action="validate"/>
+        <tag name="hr" action="validate"/>
+
+        <!-- 引用 -->
+        <tag name="blockquote" action="validate"/>
+        <tag name="q" action="validate"/>
+        <tag name="cite" action="validate"/>
+
+        <!-- 其他 -->
+        <tag name="abbr" action="validate"/>
+        <tag name="acronym" action="validate"/>
+        <tag name="address" action="validate"/>
+        <tag name="var" action="validate"/>
+        <tag name="samp" action="validate"/>
+        <tag name="kbd" action="validate"/>
+    </tag-rules>
+
+    <css-rules>
+        <!-- 简单的 CSS 规则，仅允许基本样式 -->
+        <property name="color" description="文本颜色">
+            <regexp-list>
+                <regexp value="[a-zA-Z]+"/>
+                <regexp value="#[0-9a-fA-F]{3,6}"/>
+                <regexp value="rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)"/>
+            </regexp-list>
+        </property>
+
+        <property name="background-color" description="背景颜色">
+            <regexp-list>
+                <regexp value="[a-zA-Z]+"/>
+                <regexp value="#[0-9a-fA-F]{3,6}"/>
+                <regexp value="rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)"/>
+            </regexp-list>
+        </property>
+
+        <property name="text-align" description="文本对齐">
+            <literal-list>
+                <literal value="left"/>
+                <literal value="right"/>
+                <literal value="center"/>
+                <literal value="justify"/>
+            </literal-list>
+        </property>
+
+        <property name="font-size" description="字体大小">
+            <regexp-list>
+                <regexp value="\d+(?:px|em|%|pt)"/>
+            </regexp-list>
+        </property>
+
+        <property name="font-weight" description="字体粗细">
+            <literal-list>
+                <literal value="normal"/>
+                <literal value="bold"/>
+                <literal value="bolder"/>
+                <literal value="lighter"/>
+            </literal-list>
+        </property>
+
+        <property name="margin" description="外边距">
+            <regexp-list>
+                <regexp value="\d+(?:px|em|%)"/>
+            </regexp-list>
+        </property>
+
+        <property name="padding" description="内边距">
+            <regexp-list>
+                <regexp value="\d+(?:px|em|%)"/>
+            </regexp-list>
+        </property>
+    </css-rules>
+
+    <!-- 允许的空标签列表 -->
+    <!-- 这个配置决定了哪些标签即使为空时也不会被 AntiSamy 移除-->
+    <allowed-empty-tags>
+        <literal-list>
+            <literal value="br"/>
+            <literal value="hr"/>
+            <literal value="div"/>
+            <literal value="span"/>
+            <literal value="p"/>
+            <literal value="a"/>
+            <literal value="img"/>
+        </literal-list>
+    </allowed-empty-tags>
+
+</anti-samy-rules>
